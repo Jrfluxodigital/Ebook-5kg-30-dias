@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Plano CASA - 30 Dias</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #11998e, #38ef7d); color: #333; overflow-x: hidden; }
+        .page { display: none; min-height: 100vh; padding: 30px 20px; background: rgba(255,255,255,0.97); margin: 15px; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+        .page.active { display: block; animation: slideIn 0.6s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+        h1 { background: linear-gradient(135deg, #11998e, #38ef7d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2.2em; margin-bottom: 25px; text-align: center; }
+        h2 { color: #1a5f3a; font-size: 1.8em; margin: 25px 0 15px; border-bottom: 3px solid #38ef7d; padding-bottom: 10px; }
+        .passo { background: linear-gradient(135deg, #f0f9f0, #e8f5e8); padding: 20px; border-radius: 15px; margin: 20px 0; border-left: 5px solid #38ef7d; }
+        .alternativa { background: #fff3e0; padding: 18px; border-radius: 12px; margin: 15px 0; border-left: 5px solid #ff9800; }
+        .preco { background: #e8f2ff; padding: 15px; border-radius: 10px; margin: 15px 0; font-weight: bold; color: #1976d2; }
+        .incentivo { background: #e8f5e8; padding: 20px; border-radius: 15px; margin: 20px 0; text-align: center; font-size: 1.3em; font-style: italic; color: #1a5f3a; }
+        .nav-btn { position: fixed; bottom: 25px; background: rgba(255,255,255,0.95); border: none; padding: 18px 25px; border-radius: 50px; font-size: 18px; cursor: pointer; z-index: 1000; box-shadow: 0 8px 25px rgba(0,0,0,0.3); transition: all 0.3s; font-weight: bold; }
+        .nav-btn:hover { transform: scale(1.08); background: white; }
+        .checklist label { display: block; margin: 15px 0; padding: 20px; background: #f8fff8; border-radius: 15px; cursor: pointer; border: 3px solid #e8f5e8; transition: all 0.3s; font-size: 1.1em; }
+        .checklist input:checked + span + label { background: linear-gradient(135deg, #38ef7d, #11998e); color: white; border-color: #11998e; transform: scale(1.02); }
+        #login { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; }
+        input, textarea { width: 100%; padding: 18px; margin: 15px 0; border: 3px solid #38ef7d; border-radius: 15px; font-size: 16px; box-sizing: border-box; }
+        .btn { display: inline-block; padding: 20px 40px; background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 16px; transition: transform 0.3s; border: none; cursor: pointer; }
+        .btn:hover { transform: scale(1.05); }
+        @media (max-width: 768px) { .page { margin: 10px; padding: 20px 15px; } h1 { font-size: 1.8em; } }
+    </style>
+</head>
+<body>
+    <!-- LOGIN (só aparece 1x) -->
+    <div id="login" class="page active">
+        <div style="max-width: 500px;">
+            <h1>🏠 Seu Plano CASA - Bem-vindo!</h1>
+            <p style="font-size: 1.2em;">Treinos simples na sua sala, receitas R$5/plato. Crie sua senha:</p>
+            <form onsubmit="login(event)">
+                <input type="password" id="senha" placeholder="Senha simples (ex: casa2025)" required>
+                <button type="submit" class="btn" style="width: 100%; font-size: 1.2em;">🚀 Iniciar Meu Plano</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PÁGINAS DO EBOOK (login SUMIU) -->
+    <div class="page" id="page1">
+        <h1>📋 Plano CASA Completo</h1>
+        <div class="incentivo">Você pode fazer TUDO na sua casa. Sem equipamentos caros. Resultados reais!</div>
+        <div class="passo">
+            <h2>✅ Estrutura Diária:</h2>
+            <ul style="text-align: left; font-size: 1.1em;">
+                <li>🍽️ <strong>5 refeições baratas</strong> (R$25/dia total)</li>
+                <li>💪 <strong>30min treino casa</strong> (sem aparelhos)</li>
+                <li>😴 <strong>Sono 8h</strong> (crescimento acontece dormindo)</li>
+                <li>📱 <strong>Checklist salva</strong> no celular</li>
+            </ul>
+        </div>
+        <div class="preco"><strong>💰 CUSTO SEMANAL: R$175 comida + R$0 equipamentos!</strong></div>
+    </div>
+
+    <div class="page" id="page2">
+        <h1>🍽️ Refeições CASA Baratas</h1>
+        <h2>Cardápio Diário R$25:</h2>
+        <div class="passo">
+            <div class="preco"><strong>7h (R$3):</strong> 3 ovos + 2 pão francês + 1 banana</div>
+            <div class="preco"><strong>10h (R$2):</strong> 1 lata sardinha + 1 pão + 1 maçã</div>
+            <div class="preco"><strong>13h (R$6):</strong> 2 coxa frango + 2 arroz + feijão + cenoura</div>
+            <div class="preco"><strong>16h (R$3):</strong> 2 batata-doce + 1 ovo cozido</div>
+            <div class="preco"><strong>19h (R$6):</strong> 200g carne moída + 2 arroz + abobrinha</div>
+            <div class="preco"><strong>22h (R$2):</strong> 1 litro leite + 1 pão margarina</div>
+        </div>
+        <div class="alternativa"><strong>🔄 SEM CARNE?</strong> Ovo (R$0,50) + sardinha lata (R$2,50)</div>
+    </div>
+
+    <div class="page" id="page3">
+        <h1>🔥 Receita #1: Omelete Gigante R$3</h1>
+        <div class="passo">
+            <h2>✅ Ingredientes (mercado básico):</h2>
+            <ul style="text-align: left;">
+                <li>4 ovos grandes (R$2)</li>
+                <li>1 pão francês (R$0,50)</li>
+                <li>1 colher margarina (R$0,20)</li>
+                <li>Sal + pimenta (casa)</li>
+            </ul>
+            <h2>👨‍🍳 5min PASSO A PASSO:</h2>
+            1. Bata 4 ovos + sal no prato<br>
+            2. Frite margarina quente<br>
+            3. Despeje ovos, tampe 2min<br>
+            4. Dobre + coma com pão
+        </div>
+        <div class="alternativa"><strong>🔄 SEM FRIGIDEIRA?</strong> Ovos cozidos (panela 10min) + pão</div>
+    </div>
+
+    <div class="page" id="page4">
+        <h1>🏠 Treino DIA 1: Pernas + Peito</h1>
+        <div class="passo">
+            <h2>1. Agachamento Livre (4x15):</h2>
+            Pés ombro-largura, desça coxa paralela chão, suba devagar (3s descida)
+        </div>
+        <div class="alternativa"><strong>🔄 JOELHO DOI?</strong> Agachamento assisted: segure cadeira</div>
+        <div class="passo">
+            <h2>2. Flexão Parede (4x12):</h2>
+            Mãos parede altura peito, corpo reto, flexione braços
+        </div>
+    </div>
+
+    <div class="page" id="page5">
+        <h1>📝 Checklist Diário CASA</h1>
+        <form id="checklist">
+            <div class="checklist">
+                <label>☑️ <input type="checkbox" name="comida"> 5 refeições R$25</label>
+                <label>☑️ <input type="checkbox" name="treino"> 30min treino casa</label>
+                <label>☑️ <input type="checkbox" name="agua"> 3L água</label>
+                <label>☑️ <input type="checkbox" name="sono"> Dormi 7h+</label>
+                <label>☑️ <input type="checkbox" name="foto"> Foto espelho</label>
+            </div>
+            <input type="number" id="peso" step="0.1" placeholder="Peso hoje">
+            <textarea id="notas" placeholder="Omelete ok? Agachamento?"></textarea>
+            <button type="button" class="btn" onclick="salvarDia()" style="width: 100%;">💾 Salvar</button>
+        </form>
+    </div>
+
+    <div class="page" id="page6">
+        <h1>⚡ Progresso Semanal</h1>
+        <div class="incentivo">Tire foto SEMANAL mesma pose, mesma luz. Você vai se surpreender!</div>
+        <div class="passo">
+            <h2>📏 MEASURE:</h2>
+            <ul style="text-align: left;">
+                <li>Braço flexionado</li>
+                <li>Peito</li>
+                <li>Cintura</li>
+                <li>Peso total</li>
+            </ul>
+            <h2>✅ META SEMANA 1:</h2>
+            +0,5-1kg + força agachamento
+        </div>
+    </div>
+
+    <!-- NOVA PÁGINA SUPORTE -->
+    <div class="page" id="page7">
+        <h1>🆘 SUPORTE JR FLUXO</h1>
+        <div class="incentivo">DÚVIDA? PROBLEMA? ADAPTAÇÃO? Me chama AGORA!</div>
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="https://wa.me/5597981264683?text=Oi%20JR!%20Dúvida%20plano%20CASA..." class="btn" style="display: block; max-width: 400px; margin: 20px auto; font-size: 1.3em; padding: 25px;">📲 WhatsApp (2h resposta)</a>
+            <a href="https://instagram.com/jrfluxodigital" class="btn" style="display: block; max-width: 400px; margin: 20px auto; background: linear-gradient(135deg, #8338ec, #bc4eff);">📸 @jrfluxodigital</a>
+        </div>
+        <div class="passo">
+            <h2>💡 Já ajudei:</h2>
+            <ul style="text-align: left;">
+                <li>"Sem ovos!" → "Sardinha + arroz"</li>
+                <li>"Agachamento dói!" → "Flexão parede"</li>
+                <li>"Foto +2kg!" → "Perfeito! Continua!"</li>
+            </ul>
+        </div>
+        <p style="text-align: center; font-size: 1.3em; margin-top: 30px;">Você NUNCA está sozinho! 💪</p>
+    </div>
+
+    <button class="nav-btn" style="left: 20px;" onclick="prevPage()">⬅️ Voltar</button>
+    <button class="nav-btn" style="right: 20px;" onclick="nextPage()">Avançar ➡️</button>
+
+    <script>
+        let currentPage = 0;
+        const pages = ['page1','page2','page3','page4','page5','page6','page7'];
+        
+        function updatePage() {
+            document.querySelectorAll('#page1, #page2, #page3, #page4, #page5, #page6, #page7').forEach((p, i) => p.classList.toggle('active', i === currentPage));
+        }
+        
+        function nextPage() { if (currentPage < 6) { currentPage++; updatePage(); } }
+        function prevPage() { if (currentPage > 0) { currentPage--; updatePage(); } }
+        
+        function login(e) {
+            e.preventDefault();
+            localStorage.setItem('planoCasa', document.getElementById('senha').value);
+            document.getElementById('login').style.display = 'none'; // LOGIN SUMIU
+            document.getElementById('page1').classList.add('active');
+            currentPage = 0; updatePage();
+        }
+        
+        function salvarDia() {
+            const data = { date: new Date().toLocaleDateString('pt-BR'), peso: document.getElementById('peso').value, checks: Array.from(document.querySelectorAll('input[type="checkbox"]')).map(cb => cb.checked), notas: document.getElementById('notas').value };
+            localStorage.setItem('casa_' + data.date, JSON.stringify(data));
+            alert(`✅ ${data.date} SALVO! ${data.checks.filter(Boolean).length}/5 - Excelente! 🏆`);
+        }
+        
+        document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') nextPage(); if (e.key === 'ArrowLeft') prevPage(); });
+        window.onload = () => updatePage();
+    </script>
+</body>
+</html>
